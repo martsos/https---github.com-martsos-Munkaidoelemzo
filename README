@@ -1,0 +1,44 @@
+# AI agent útmutató
+
+## Projekt áttekintés
+Ez a repo egy Python alapú iFleet munkaidő elemző. A `ifleet_elemzo.py` parancssori eszköz Excel fájlokat olvas, napokra bontja a méréseket, szabályokat alkalmaz, majd két kimenetet készít:
+- `osszesito.xlsx` – összesítő táblázat
+- `riport.txt` – szöveges riport
+
+A feldolgozás magyar nyelvű logikát használ, és a mintafájlok a `2026.május/` mappában találhatók.
+
+## Futtatás és ellenőrzés
+- Alapértelmezett használat:
+  - `python ifleet_elemzo.py`
+  - `python ifleet_elemzo.py 2026.május`
+  - `python ifleet_elemzo.py file1.xlsx file2.xlsx`
+- Ha mappa van megadva, akkor az összes `*.xlsx` fájlt feldolgozza.
+- A script a jelenlegi mappában generálja az `osszesito.xlsx` és `riport.txt` fájlokat.
+- A mintafájlokkal való ellenőrzéshez futtass:
+  - `python ifleet_elemzo.py 2026.május`
+
+## Adat- és formátumfeltételek
+- A bemeneti Excel táblákban szokásos oszlopok várhatók, például:
+  - dátum / date
+  - gyújtás / ignition
+  - tavolsag / distance
+  - sebesseg / speed
+  - rendszam / vehicle
+- A feldolgozás normalizálja az ékezetes oszlopneveket és kis/nagybetűket.
+- A gyújtás értékeket felismeri például: `be`, `on`, `1`, `true`.
+
+## Szabályok és kimenet
+- Minimális pihenő: 15 perc
+- Kötelező napi pihenő: 45 perc, vagy 15 + 30 perc bontás esetén elfogadott
+- Max. folyamatos vezetés: 4.5 óra
+- Max. napi vezetés: 9.0 óra
+- Ha szabályszegés van, a riport és az Excel kimenet jelöli a napot; ha nincs, `OK` szerepel.
+
+## Fejlesztési megfontolások
+- A kód Python 3 környezetben fut; szükséges könyvtárak a `pandas` és `openpyxl`.
+- A parsing logikája részletesen normalizálja oszlopneveket, ezért ne törj be ezt a kompatibilitást.
+- Javasolt változtatás után a mintafájlokra futtatott futás (pl. `python ifleet_elemzo.py 2026.május`) legyen az alapértelmezett validáció.
+
+
+A python fájl egyszerűbb elemzési szituációkat old meg GPS alapú adatokban, meghatározott pattern alapján.
+A mappába azonos struktúra esetén "korlátlan" excel fájl tárolható.
